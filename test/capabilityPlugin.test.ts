@@ -8,7 +8,7 @@ import assert from 'node:assert/strict';
 import { existsSync, readFileSync } from 'node:fs';
 import { join } from 'node:path';
 
-import type { LocalSubAgentTool, NativeToolSpec, PluginContext } from '@omadia/plugin-api';
+import type { LocalSubAgentTool, NativeToolSpec, PluginContext } from '@idaria/plugin-api';
 
 import { registerToolkitTools } from '../src/registerTools.js';
 import { ACCOUNTING_TOOL_DOCS, ACCOUNTING_TOOL_NAMES, ACCOUNTING_TOOL_RENAME } from '../src/toolDocs.js';

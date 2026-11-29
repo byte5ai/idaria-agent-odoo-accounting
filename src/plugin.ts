@@ -2,7 +2,7 @@
  * Odoo Accounting capability plugin (kind `tool`, spec 2042 §5.10, ADR-0014).
  *
  * The toolkit (`query_graph` + `odoo_execute`, scope `accounting`) is
- * assembled once in @omadia/integration-odoo and published as the
+ * assembled once in @idaria/integration-odoo and published as the
  * `odoo.agentToolkit.accounting` service. This plugin registers each of its
  * tools via `ctx.tools.register` (`registerTools.ts`) under an
  * instance-unique name and returns `{ close }`. It has no persona, no system
@@ -10,10 +10,10 @@
  * manifest.yaml, the tool knowledge is in the tool descriptions
  * (`toolDocs.ts`).
  *
- * Requires @omadia/integration-odoo >= 0.2.0 (publishes odoo.agentToolkit.*).
+ * Requires @idaria/integration-odoo >= 0.8.0 (publishes odoo.agentToolkit.*).
  */
 
-import type { LocalSubAgentTool, PluginContext } from '@omadia/plugin-api';
+import type { LocalSubAgentTool, PluginContext } from '@idaria/plugin-api';
 
 import { registerToolkitTools } from './registerTools.js';
 import { ACCOUNTING_TOOL_DOCS, ACCOUNTING_TOOL_RENAME } from './toolDocs.js';
@@ -35,7 +35,7 @@ export async function activate(ctx: PluginContext): Promise<AccountingHandle> {
   const toolkit = ctx.services.get<OdooAgentToolkit>(AGENT_TOOLKIT_SERVICE);
   if (!toolkit) {
     throw new Error(
-      `agent-odoo-accounting: required service '${AGENT_TOOLKIT_SERVICE}' not published — @omadia/integration-odoo (>= 0.2.0) must be active before this agent (declared in depends_on).`,
+      `agent-odoo-accounting: required service '${AGENT_TOOLKIT_SERVICE}' not published — @idaria/integration-odoo (>= 0.8.0) must be active before this agent (declared in depends_on).`,
     );
   }
 

@@ -1,6 +1,6 @@
 {
-  "name": "@omadia/agent-odoo-accounting",
-  "version": "0.2.0",
+  "name": "@idaria/agent-odoo-accounting",
+  "version": "0.3.0",
   "license": "MIT",
   "private": true,
   "type": "module",
@@ -24,22 +24,22 @@
     "test": "tsc -p tsconfig.test.json && node --test .test-build/test/*.test.js"
   },
   "peerDependencies": {
-    "@omadia/plugin-api": "*",
-    "@omadia/orchestrator": "*",
-    "@omadia/verifier": "*"
+    "@idaria/plugin-api": "*",
+    "@idaria/orchestrator": "*",
+    "@idaria/verifier": "*"
   },
   "devDependencies": {
     "typescript": "^6.0.2",
     "@types/node": "^25.6.0",
-    "@omadia/verifier": "file:../odoo-bot/middleware/packages/harness-verifier"
+    "@idaria/verifier": "file:../odoo-bot/middleware/packages/harness-verifier"
   },
   "engines": {
     "node": ">=20"
   },
-  "description": "Read-only Odoo Accounting tools for omadia \u2014 invoices (in/out), payments, open items, journals, chart of accounts.",
-  "homepage": "https://github.com/byte5ai/omadia-agent-odoo-accounting",
+  "description": "Read-only Odoo Accounting tools for idaria \u2014 invoices (in/out), payments, open items, journals, chart of accounts.",
+  "homepage": "https://github.com/byte5ai/idaria-agent-odoo-accounting",
   "repository": {
     "type": "git",
-    "url": "https://github.com/byte5ai/omadia-agent-odoo-accounting.git"
+    "url": "https://github.com/byte5ai/idaria-agent-odoo-accounting.git"
   }
 }
