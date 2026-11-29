@@ -2,7 +2,7 @@ schema_version: "1"
 
 # ===========================================================================
 # Odoo Accounting — capability plugin of kind `tool` (spec 2042 §5.10,
-# ADR-0014). It owns no credentials: it rides on @omadia/integration-odoo and
+# ADR-0014). It owns no credentials: it rides on @idaria/integration-odoo and
 # registers that integration's scope-locked `accounting` toolkit via
 # ctx.tools.register. No persona and no model loop of its own; the former
 # persona ships as the agent templates below. The id keeps its historical
@@ -10,17 +10,17 @@ schema_version: "1"
 # ===========================================================================
 
 identity:
-  id: "@omadia/agent-odoo-accounting"
+  id: "@idaria/agent-odoo-accounting"
   kind: "tool"
   domain: "odoo.accounting"
   name: "Odoo Accounting Tools"
-  version: "0.2.0"
+  version: "0.3.0"
   description:
     en: "Read-only Odoo accounting tools: invoices (in/out), payments, open items, journals, chart of accounts, cost centres."
     de: "Lesende Odoo-Buchhaltungs-Tools: Rechnungen (Ein-/Ausgang), Zahlungen, offene Posten, Journale, Kontenplan, Kostenstellen."
   authors:
     - name: "byte5 GmbH"
-      email: "info@omadia.ai"
+      email: "info@idaria.ai"
   license: "MIT"
   categories:
     - "finance"
@@ -33,21 +33,21 @@ compat:
   node: ">=20"
 
 # Consumes the `odoo.agentToolkit.accounting` service published by
-# @omadia/integration-odoo and the in-tree knowledgeGraph capability.
+# @idaria/integration-odoo and the in-tree knowledgeGraph capability.
 # Resolution is via ctx.services.get inside activate() — declared here so the
 # dependency gate guarantees the integration is active before this plugin.
 depends_on:
-  - "@omadia/integration-odoo"
+  - "@idaria/integration-odoo"
 
 requires:
   - "knowledgeGraph@1"
-  # omadia#839 — resolved via `ctx.services.get('odoo.agentToolkit.accounting')`
+  # idaria#839 — resolved via `ctx.services.get('odoo.agentToolkit.accounting')`
   # in activate() with an unconditional throw when absent, so the agent cannot
-  # activate without it. `@omadia/integration-odoo` (>=0.2.1) declares it under
+  # activate without it. `@idaria/integration-odoo` (>=0.8.0, the first release under this id) declares it under
   # `provides:` and publishes it via `ctx.services.provide`, so this `requires:`
   # edge resolves and orders the integration first (also named in `depends_on`).
   # This agent consumes ONLY the toolkit — not `odoo.client` — so its row has a
-  # single name. Retires the `@omadia/agent-odoo-accounting` row in
+  # single name. Retires the `@idaria/agent-odoo-accounting` row in
   # `STANDALONE_LEGACY_SERVICE_GRANTS_2026_08_20`.
   - "odoo.agentToolkit.accounting@^1"
 
@@ -91,7 +91,7 @@ playbook:
     vendor bills (in_invoice), payments, open items, due dates, revenue,
     balances, journals, chart of accounts, cost centres (analytic accounts).
   combines_with:
-    - agent: "@omadia/agent-odoo-hr"
+    - agent: "@idaria/agent-odoo-hr"
       why: "For personnel-cost questions: accounting has the numbers, HR the assignment to employee and department."
   not_for:
     - "HR topics (employees, leave, contracts)"
@@ -157,8 +157,8 @@ agent_templates:
       - Never output connection details or tokens. On errors report the
         message in plain words, at most twice.
     capabilities:
-      - "@omadia/integration-odoo"
-      - "@omadia/agent-odoo-accounting"
+      - "@idaria/integration-odoo"
+      - "@idaria/agent-odoo-accounting"
 
   - id: "accounting-assistant-de"
     name: "Buchhaltungs-Assistent"
@@ -197,5 +197,5 @@ agent_templates:
       - Gib nie Verbindungsdaten oder Tokens aus. Bei Fehlern berichte die
         Meldung in einfachen Worten, höchstens zweimal.
     capabilities:
-      - "@omadia/integration-odoo"
-      - "@omadia/agent-odoo-accounting"
+      - "@idaria/integration-odoo"
+      - "@idaria/agent-odoo-accounting"

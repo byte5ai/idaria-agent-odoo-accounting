@@ -1,5 +1,5 @@
 // ---------------------------------------------------------------------------
-// @omadia/agent-odoo-accounting — barrel
+// @idaria/agent-odoo-accounting — barrel
 // ---------------------------------------------------------------------------
 // The dynamic-channel/agent runtime imports `dist/plugin.js` directly via
 // the manifest's lifecycle.entry. This index file is the package's
