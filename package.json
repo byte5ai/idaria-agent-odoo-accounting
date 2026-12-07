@@ -24,14 +24,12 @@
     "test": "tsc -p tsconfig.test.json && node --test .test-build/test/*.test.js"
   },
   "peerDependencies": {
-    "@idaria/plugin-api": "*",
-    "@idaria/orchestrator": "*",
-    "@idaria/verifier": "*"
+    "@idaria/plugin-api": "*"
   },
   "devDependencies": {
     "typescript": "^6.0.2",
     "@types/node": "^25.6.0",
-    "@idaria/verifier": "file:../odoo-bot/middleware/packages/harness-verifier"
+    "@idaria/plugin-api": "1.121.0"
   },
   "engines": {
     "node": ">=20"
