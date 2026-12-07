@@ -14,7 +14,7 @@ identity:
   kind: "tool"
   domain: "odoo.accounting"
   name: "Odoo Accounting Tools"
-  version: "0.3.0"
+  version: "0.3.1"
   description:
     en: "Read-only Odoo accounting tools: invoices (in/out), payments, open items, journals, chart of accounts, cost centres."
     de: "Lesende Odoo-Buchhaltungs-Tools: Rechnungen (Ein-/Ausgang), Zahlungen, offene Posten, Journale, Kontenplan, Kostenstellen."
@@ -33,14 +33,14 @@ compat:
   node: ">=20"
 
 # Consumes the `odoo.agentToolkit.accounting` service published by
-# @idaria/integration-odoo and the in-tree knowledgeGraph capability.
+# @idaria/integration-odoo. It reaches the graph only through that toolkit and
+# resolves no knowledgeGraph service itself, so it declares none (ADR-0044).
 # Resolution is via ctx.services.get inside activate() — declared here so the
 # dependency gate guarantees the integration is active before this plugin.
 depends_on:
   - "@idaria/integration-odoo"
 
 requires:
-  - "knowledgeGraph@1"
   # idaria#839 — resolved via `ctx.services.get('odoo.agentToolkit.accounting')`
   # in activate() with an unconditional throw when absent, so the agent cannot
   # activate without it. `@idaria/integration-odoo` (>=0.8.0, the first release under this id) declares it under
