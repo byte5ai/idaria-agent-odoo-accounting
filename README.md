@@ -39,7 +39,7 @@ The old names were private to the sub-agent. As native tools they are
 instance-wide and the HR plugin has the same two, so each scope has its own
 prefix. Needs an idaria core with plugin-api >= 1.121.0, the SDK version the
 build uses (ADR 0405 §8; kind `tool` and `agent_templates` alone would need
->= 1.78.0).
+core >= 1.78.0).
 
 ## Build, typecheck
 
