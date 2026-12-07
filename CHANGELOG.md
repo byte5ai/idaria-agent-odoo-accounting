@@ -2,7 +2,7 @@
 
 ## 0.3.1
 
-- Drop the unused `knowledgeGraph@1` from `requires:` (least privilege, ADR-0044). The plugin never resolved it; it reaches the graph only through the `odoo.agentToolkit.accounting` service. Activation order is unchanged: `depends_on` and `requires: odoo.agentToolkit.accounting@^1` still place it after `@idaria/integration-odoo`.
+- Drop the unused `knowledgeGraph@1` from `requires:` (least privilege, ADR-0044, #7). The plugin never resolved it; it reaches the graph only through the `odoo.agentToolkit.accounting` service. Activation order is unchanged: `depends_on` and `requires: odoo.agentToolkit.accounting@^1` still place it after `@idaria/integration-odoo`.
 
 ## 0.3.0
 
