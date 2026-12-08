@@ -14,7 +14,7 @@ identity:
   kind: "tool"
   domain: "odoo.accounting"
   name: "Odoo Accounting Tools"
-  version: "0.3.2"
+  version: "0.3.3"
   description:
     en: "Read-only Odoo accounting tools: invoices (in/out), payments, open items, journals, chart of accounts, cost centres."
     de: "Lesende Odoo-Buchhaltungs-Tools: Rechnungen (Ein-/Ausgang), Zahlungen, offene Posten, Journale, Kontenplan, Kostenstellen."

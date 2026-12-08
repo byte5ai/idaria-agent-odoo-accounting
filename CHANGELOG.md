@@ -1,5 +1,13 @@
 # Changelog
 
+## 0.3.3
+
+### Tool description follows the accounting scope of integration-odoo 0.9.0
+
+- `res.partner` no longer lists `credit`, `debit` and `total_invoiced`: the accounting scope does not read totals Odoo computes over every journal item. Sums per partner come from `read_group` on `account.move` or `account.move.line` grouped by `partner_id`.
+- `account.analytic.line` notes that timesheet lines naming an employee are not part of the accounting scope.
+- No code or `compat.core` change.
+
 ## 0.3.2
 
 ### Privacy Shield gets the toolkit's PII declaration (#13)
