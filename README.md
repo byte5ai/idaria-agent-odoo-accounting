@@ -20,8 +20,9 @@ A capability plugin of kind `tool` (spec 2042 §5.10): it owns no credentials
 and no persona. `src/plugin.ts` takes the scope-locked accounting toolkit that
 `@idaria/integration-odoo` publishes as the `odoo.agentToolkit.accounting`
 service and registers each tool with `ctx.tools.register`
-(`src/registerTools.ts`); the kernel offers them to the agents the operator
-granted this plugin to. The knowledge that used to be the playbook skill
+(`src/registerTools.ts`), together with the tool's `piiFields`, so the Privacy
+Shield masks the fields the toolkit declares; the kernel offers the tools to
+the agents the operator granted this plugin to. The knowledge that used to be the playbook skill
 (allowed models and fields, query recipes, analytic distribution, answer
 rules) now sits in the tool descriptions (`src/toolDocs.ts`) and in
 `playbook.when_to_use`. The former persona ships as two inactive agent
