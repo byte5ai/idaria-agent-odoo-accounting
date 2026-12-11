@@ -1,6 +1,6 @@
 /**
  * Capability-plugin contract (spec 2042 §5.10): tools go through
- * ctx.tools.register under instance-unique names, the manifest has no persona
+ * ctx.tools.register under instance-unique names, the manifest has no `persona`
  * surface, every registered tool has a side_effects entry.
  */
 import { describe, it } from 'node:test';

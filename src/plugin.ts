@@ -5,8 +5,8 @@
  * assembled once in @idaria/integration-odoo and published as the
  * `odoo.agentToolkit.accounting` service. This plugin registers each of its
  * tools via `ctx.tools.register` (`registerTools.ts`) under an
- * instance-unique name and returns `{ close }`. It has no persona, no system
- * prompt and no sub-agent: the former persona ships as agent templates in
+ * instance-unique name and returns `{ close }`. It has no personality, no system
+ * prompt and no helper: the former personality ships as agent templates in
  * manifest.yaml, the tool knowledge is in the tool descriptions
  * (`toolDocs.ts`).
  *
