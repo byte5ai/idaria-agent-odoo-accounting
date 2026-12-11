@@ -2,10 +2,10 @@ schema_version: "1"
 
 # ===========================================================================
 # Odoo Accounting — capability plugin of kind `tool` (spec 2042 §5.10,
-# ADR-0014). It owns no credentials: it rides on @idaria/integration-odoo and
+# ADR-0014). It owns no secrets: it rides on @idaria/integration-odoo and
 # registers that integration's scope-locked `accounting` toolkit via
-# ctx.tools.register. No persona and no model loop of its own; the former
-# persona ships as the agent templates below. The id keeps its historical
+# ctx.tools.register. No personality and no model loop of its own; the former
+# personality ships as the agent templates below. The id keeps its historical
 # `agent-` prefix because installed instances reference it.
 # ===========================================================================
 
@@ -29,7 +29,7 @@ identity:
 compat:
   # Lower bound = exact @idaria/plugin-api devDependency (ADR 0405 §8).
   # (Before: >=1.78.0 — kind `tool`, `agent_templates` and
-  # `capabilities[].side_effects` do not load on older cores (spec 2042 §5.10).)
+  # `capabilities[].side_effects` do not load on older kernels (spec 2042 §5.10).)
   core: ">=1.121.0 <2.0"
   node: ">=20"
 
@@ -43,11 +43,11 @@ depends_on:
 
 requires:
   # idaria#839 — resolved via `ctx.services.get('odoo.agentToolkit.accounting')`
-  # in activate() with an unconditional throw when absent, so the agent cannot
+  # in activate() with an unconditional throw when absent, so the plugin cannot
   # activate without it. `@idaria/integration-odoo` (>=0.8.0, the first release under this id) declares it under
   # `provides:` and publishes it via `ctx.services.provide`, so this `requires:`
   # edge resolves and orders the integration first (also named in `depends_on`).
-  # This agent consumes ONLY the toolkit — not `odoo.client` — so its row has a
+  # This plugin consumes ONLY the toolkit — not `odoo.client` — so its row has a
   # single name. Retires the `@idaria/agent-odoo-accounting` row in
   # `STANDALONE_LEGACY_SERVICE_GRANTS_2026_08_20`.
   - "odoo.agentToolkit.accounting@^1"
@@ -73,7 +73,7 @@ setup:
 # does to Odoo. Both tools are read-only: the integration's toolkit allows only
 # search, search_read, read, search_count, read_group and fields_get.
 #
-# The tool names carry the scope. Inside the old sub-agent they were
+# The tool names carry the scope. Inside the old helper they were
 # `query_graph` and `odoo_execute`; as native tools they are instance-wide and
 # the HR plugin has the same two, hence `odoo_accounting_*`.
 capabilities:
@@ -118,8 +118,8 @@ ui:
   commands: []
   dashboard_cards: []
 
-# Inactive presets (spec 2042 §5.10): the former persona of this package. An
-# operator turns a template into an agent in the Agent Builder and grants the
+# Inactive presets (spec 2042 §5.10): the former personality of this package. An
+# administrator turns a template into an agent in the Agent Builder and grants the
 # suggested capabilities there; installing this plugin creates no agent and
 # grants nothing. One template per language.
 agent_templates:
