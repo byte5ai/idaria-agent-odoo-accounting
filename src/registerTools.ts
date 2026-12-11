@@ -1,5 +1,5 @@
 import type {
-  LocalSubAgentTool,
+  LocalHelperTool,
   NativeToolSpec,
   PluginContext,
 } from '@idaria/plugin-api';
@@ -12,7 +12,7 @@ import type {
  * no system prompt and no model loop of its own.
  *
  * The tools are built by `@idaria/integration-odoo` and published as the
- * `odoo.agentToolkit.accounting` service (a scope-locked `LocalSubAgentTool[]`).
+ * `odoo.agentToolkit.accounting` service (a scope-locked `LocalHelperTool[]`).
  * Inside the old helper the tool names `query_graph` and `odoo_execute`
  * were private; as native tools they are instance-wide, and the accounting
  * toolkit uses the same two names. Each tool is therefore registered under a
@@ -51,7 +51,7 @@ function renameInText(text: string, rename: Readonly<Record<string, string>>): s
  */
 export function registerToolkitTools(
   ctx: PluginContext,
-  tools: readonly LocalSubAgentTool[],
+  tools: readonly LocalHelperTool[],
   opts: RegisterToolkitOptions,
 ): () => void {
   const disposers: Array<() => void> = [];

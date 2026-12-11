@@ -13,7 +13,7 @@
  * Requires @idaria/integration-odoo >= 0.8.0 (publishes odoo.agentToolkit.*).
  */
 
-import type { LocalSubAgentTool, PluginContext } from '@idaria/plugin-api';
+import type { LocalHelperTool, PluginContext } from '@idaria/plugin-api';
 
 import { registerToolkitTools } from './registerTools.js';
 import { ACCOUNTING_TOOL_DOCS, ACCOUNTING_TOOL_RENAME } from './toolDocs.js';
@@ -22,7 +22,7 @@ const AGENT_TOOLKIT_SERVICE = 'odoo.agentToolkit.accounting';
 
 /** Structural shim for the service value published by integration-odoo. */
 interface OdooAgentToolkit {
-  readonly tools: LocalSubAgentTool[];
+  readonly tools: LocalHelperTool[];
 }
 
 export interface AccountingHandle {

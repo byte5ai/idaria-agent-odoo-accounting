@@ -2,6 +2,10 @@
 
 ## Unreleased
 
+### Kernel code names (core 2.x)
+
+- Breaking (0.4.0): follows the kernel's glossary code names (byte5ai/idaria#2978). `compat.core` is `>=2.0.0 <3.0`, so this version installs only on idaria core 2.x; a 1.x kernel refuses it. Builds against `@idaria/plugin-api` 2.0.0 (exact devDependency). The toolkit type `LocalSubAgentTool` is `LocalHelperTool`. Tools and behaviour are unchanged.
+
 ### Texts use the glossary words
 
 - README, manifest comments and code comments use the words of the binding glossary of 2026-12-08 (`docs/terminology.md` in byte5ai/idaria): administrator, personality, helper, secrets, kernel. The description of `odoo_accounting_execute` says "once per chat". The packaging script names the idaria Hub. Code names and manifest keys are unchanged.
