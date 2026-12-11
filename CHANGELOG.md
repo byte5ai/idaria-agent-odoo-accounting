@@ -4,7 +4,7 @@
 
 ### Texts use the glossary words
 
-- README, manifest comments and code comments use the words of the binding glossary of 2026-12-08 (`docs/terminology.md` in byte5ai/idaria): administrator, personality, helper, secrets, kernel. The description of `odoo_accounting_execute` says "once per chat". Code names and manifest keys are unchanged.
+- README, manifest comments and code comments use the words of the binding glossary of 2026-12-08 (`docs/terminology.md` in byte5ai/idaria): administrator, personality, helper, secrets, kernel. The description of `odoo_accounting_execute` says "once per chat". The packaging script names the idaria Hub. Code names and manifest keys are unchanged.
 
 ## 0.3.3
 
