@@ -6,11 +6,11 @@
  * `odoo.agentToolkit.accounting` service. This plugin registers each of its
  * tools via `ctx.tools.register` (`registerTools.ts`) under an
  * instance-unique name and returns `{ close }`. It has no personality, no system
- * prompt and no helper: the former personality ships as agent templates in
+ * prompt and no helper: the former identity and instructions ship as agent templates in
  * manifest.yaml, the tool knowledge is in the tool descriptions
  * (`toolDocs.ts`).
  *
- * Requires @idaria/integration-odoo >= 0.8.0 (publishes odoo.agentToolkit.*).
+ * Requires @idaria/integration-odoo >= 0.11.0 (publishes odoo.agentToolkit.*).
  */
 
 import type { LocalHelperTool, PluginContext } from '@idaria/plugin-api';
@@ -35,7 +35,7 @@ export async function activate(ctx: PluginContext): Promise<AccountingHandle> {
   const toolkit = ctx.services.get<OdooAgentToolkit>(AGENT_TOOLKIT_SERVICE);
   if (!toolkit) {
     throw new Error(
-      `agent-odoo-accounting: required service '${AGENT_TOOLKIT_SERVICE}' not published — @idaria/integration-odoo (>= 0.8.0) must be active before this agent (declared in depends_on).`,
+      `agent-odoo-accounting: required service '${AGENT_TOOLKIT_SERVICE}' not published — @idaria/integration-odoo (>= 0.11.0) must be active before this agent (declared in depends_on).`,
     );
   }
 

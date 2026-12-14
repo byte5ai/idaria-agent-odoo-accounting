@@ -25,7 +25,7 @@ Shield masks the fields the toolkit declares; the kernel offers the tools to
 the agents the administrator granted this plugin to. The knowledge that used to be the playbook skill
 (allowed models and fields, query recipes, analytic distribution, answer
 rules) now sits in the tool descriptions (`src/toolDocs.ts`) and in
-`playbook.when_to_use`. The former personality ships as two inactive agent
+`playbook.when_to_use`. The former identity and instructions ship as two inactive agent
 templates (English and German) in `manifest.yaml`; an administrator turns one into
 an agent in the Agent Builder.
 
