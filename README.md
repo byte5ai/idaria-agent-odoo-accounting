@@ -38,8 +38,8 @@ Tools (both `side_effects: read`):
 
 The old names were private to the helper. As native tools they are
 instance-wide and the HR plugin has the same two, so each scope has its own
-prefix. Needs an idaria kernel with plugin-api >= 2.0.0 (the 2.x line), the SDK version the build uses
-(ADR 0405 §8).
+prefix. Needs an idaria kernel with plugin-api >= 2.4.0 (the 2.x line), the
+SDK version the build uses (ADR 0405 §8).
 
 ## Build, typecheck
 
